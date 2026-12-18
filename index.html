@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a2a33">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Обед">
+  <meta name="description" content="Рецепты обедов">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Обед</title>
+</head>
+<body>
+
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<div class="app">
+
+  <main id="mainContent">
+
+    <!-- РАЗДЕЛЫ / ПАПКИ -->
+    <section class="page active" id="foldersPage">
+      <div class="page-heading">
+        <h1>Разделы</h1>
+        <button class="primary-button" id="addFolderBtn" type="button">＋</button>
+      </div>
+
+      <input class="search-input" id="folderSearch" type="search" placeholder="Поиск по разделам и рецептам...">
+
+      <div id="foldersList" class="list-container"></div>
+      <div id="foldersEmpty" class="empty-state">Пока нет разделов. Нажми «＋».</div>
+    </section>
+
+    <!-- РЕЦЕПТЫ В РАЗДЕЛЕ -->
+    <section class="page" id="recipesPage">
+      <div class="page-heading">
+        <button class="icon-button" id="backToFolders" type="button" aria-label="Назад">‹</button>
+        <h1 id="folderTitle">—</h1>
+        <button class="primary-button" id="addRecipeBtn" type="button">＋</button>
+      </div>
+
+      <div id="recipesList" class="list-container"></div>
+      <div id="recipesEmpty" class="empty-state">В этом разделе пока нет рецептов.</div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- ОКНО РАЗДЕЛА -->
+<dialog id="folderDialog" class="modal glass">
+  <form id="folderForm">
+    <div class="modal-heading">
+      <h2 id="folderModalTitle">Новый раздел</h2>
+      <button type="button" class="close-button" data-close>×</button>
+    </div>
+    <label>Название<input id="inputFolderName" required maxlength="60"></label>
+    <button class="primary-button" type="submit">Сохранить</button>
+  </form>
+</dialog>
+
+<!-- ОКНО РЕЦЕПТА -->
+<dialog id="recipeDialog" class="modal glass">
+  <form id="recipeForm">
+    <div class="modal-heading">
+      <h2 id="recipeModalTitle">Новый рецепт</h2>
+      <button type="button" class="close-button" data-close>×</button>
+    </div>
+
+    <label>Название<input id="inputRecipeName" required maxlength="80"></label>
+
+    <h3>Ингредиенты</h3>
+    <div id="ingredientsEditor"></div>
+    <button type="button" class="secondary-button" id="addIngredientBtn">＋ Добавить ингредиент</button>
+
+    <label>Как готовить<textarea id="inputRecipeSteps" rows="4"></textarea></label>
+
+    <button class="primary-button" type="submit">Сохранить</button>
+  </form>
+</dialog>
+
+<!-- ОКНО ПРОВЕРКИ ИНГРЕДИЕНТОВ -->
+<dialog id="checkDialog" class="modal glass">
+  <div class="modal-heading">
+    <h2 id="checkTitle">Рецепт</h2>
+    <button type="button" class="close-button" data-close>×</button>
+  </div>
+
+  <p class="check-question">Ты уверена, что у тебя всё есть?</p>
+
+  <div id="checkIngredients" class="check-table"></div>
+
+  <div class="check-actions">
+    <button class="reject-button" id="rejectRecipe" type="button" aria-label="Отмена">×</button>
+    <button class="confirm-button" id="confirmRecipe" type="button" aria-label="Всё есть">✓</button>
+  </div>
+
+  <div id="cookingSteps" class="cooking-steps hidden"></div>
+</dialog>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
